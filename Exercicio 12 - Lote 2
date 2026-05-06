@@ -1,0 +1,54 @@
+.data
+	valor_altura:.asciiz "\nDigite o valor da altura de uma pessoa em centímetros: "
+	maior_valor:.asciiz "\nA maior altura é de: "
+	menor_valor:.asciiz "\nA menor altura é de: "
+	
+.text
+main:
+	add $t1, $zero, $zero
+	add $t2, $zero, $zero
+	inicio:
+	li $v0, 4
+	la $a0, valor_altura
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t0, $v0, $zero
+	bgt $t0, $t1, maior
+	verificação_menor:
+	blt $t0, $t2, menor
+	beq $t2, $zero, menor
+	j incremento
+	
+	menor:
+	add $t1, $t0, $zero
+	j verificação_menor
+	
+	maior:
+	add $t2, $t0, $zero
+	j incremento
+	
+	incremento:
+	add $t3, $t3, 1
+	bge $t3, 15, fim
+	j inicio
+	
+	fim:
+	li $v0, 4
+	la $a0, maior_valor
+	syscall
+	
+	li $v0, 1
+	add $a0, $t1, $zero
+	syscall
+	
+	li $v0, 4
+	la $a0, menor_valor
+	syscall
+	
+	li $v0, 1
+	add $a0, $t2, $zero
+	syscall
+	

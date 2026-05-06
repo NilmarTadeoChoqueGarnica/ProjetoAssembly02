@@ -1,0 +1,43 @@
+.data
+	valor_inteiro_A:.asciiz "\nDigite o valor do inteiro A: "
+	valor_inteiro_B:.asciiz "\nDigite o valor do inteiro B: "
+	valor_inteiro_C:.asciiz "\nO valor do inteiro C é: "
+	
+.text
+main:
+	li $v0, 4
+	la $a0, valor_inteiro_A
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t1, $v0, $zero
+	
+	li $v0, 4
+	la $a0, valor_inteiro_B
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t2, $v0, $zero
+	
+	beq $t1, $t2, se
+	j senao
+	
+	se: 
+	add $t3, $t1, $t2
+	j fim_se
+	
+	senao:
+	mul $t3, $t1, $t2
+	
+	fim_se:
+	li $v0, 4
+	la $a0, valor_inteiro_C
+	syscall
+	
+	li $v0, 1
+	add $a0, $t3, $zero
+	syscall

@@ -1,0 +1,48 @@
+.data
+	quant_P:.asciiz "\nDigite a quantidade de camisetas pequenas que você quer comprar: "
+	quant_M:.asciiz "\nDigite a quantidade de camisetas médias que você quer comprar: "
+	quant_G:.asciiz "\nDigite a quantidade de camisetas grandes que você quer comprar: "
+	valor_total:.asciiz "\nO valor total da compra foi: "
+
+.text
+main:
+	li $v0, 4
+	la $a0, quant_P
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t0, $v0, $zero
+	
+	li $v0, 4
+	la $a0, quant_M
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t1, $v0, $zero
+	
+	li $v0, 4
+	la $a0, quant_G
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t2, $v0, $zero
+	
+	mul $t3, $t0, 10
+	mul $t4, $t1, 12
+	mul $t5, $t2, 15
+	add $t6, $t3, $t4
+	add $t7, $t6, $t5
+	
+	li $v0, 4
+	la $a0, valor_total
+	syscall
+	
+	li $v0, 1
+	add $a0, $t7, $zero
+	syscall

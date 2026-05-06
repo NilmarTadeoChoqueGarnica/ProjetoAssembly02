@@ -1,0 +1,48 @@
+.data
+	base_menor:.asciiz "\nDigite o valor da base menor do trapézio: "
+	base_maior:.asciiz "\nDigite o valor da base maior do trapézio: "
+	altura:.asciiz "\nDigite o valor da altura do trapézio: "
+	area:.asciiz "\nO valor da área do trapézio é: "
+.text
+main:
+	li $v0, 4
+	la $a0, base_menor
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t0, $v0, $zero
+	
+	li $v0, 4
+	la $a0, base_maior
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t1, $v0, $zero
+	
+	add $t2, $t1, $t0
+	
+	li $v0, 4
+	la $a0, altura
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t3, $v0, $zero
+	
+	mul $t4, $t3, $t2
+	
+	div $t5, $t4, 2
+	
+	li $v0, 4
+	la $a0, area
+	syscall
+	
+	li $v0, 1
+	
+	add $a0, $t5, $zero
+	syscall

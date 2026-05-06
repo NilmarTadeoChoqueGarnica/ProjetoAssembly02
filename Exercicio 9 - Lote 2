@@ -1,0 +1,38 @@
+.data
+	valor_inteiro_A:.asciiz "\nDigite o valor do primeiro número inteiro: "
+	valor_inteiro_B:.asciiz "\nDigite o valor do segundo número inteiro: "
+	valor_divisao:.asciiz "\nO valor da divisão entre eles é de: "
+	
+.text
+main:
+	li $v0, 4
+	la $a0, valor_inteiro_A
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t0, $v0, $zero
+	
+validação:
+	li $v0, 4
+	la $a0, valor_inteiro_B
+	syscall
+	
+	li $v0, 5
+	syscall
+	
+	add $t1, $v0, $zero
+	
+	beq $t1, $zero, validação
+	
+divisão:
+	div $t2, $t0, $t1
+	li $v0, 4
+	la $a0, valor_divisao
+	syscall
+	
+	li $v0, 1
+	add $a0, $t2, $zero
+	syscall
+	
